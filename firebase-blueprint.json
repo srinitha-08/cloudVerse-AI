@@ -1,0 +1,628 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private student profile, XP points, daily streak, active lesson cursor, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Student email address (private PII).",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "background": {
+          "type": "string",
+          "description": "Student educational background.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "targetGoal": {
+          "type": "string",
+          "description": "Target cloud career role or goal.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total earned XP points."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current consecutive daily study streak."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD UTC date of last recorded learning activity.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "activeCourseId": {
+          "type": "string",
+          "description": "Most recently opened course ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeLessonId": {
+          "type": "string",
+          "description": "Most recently opened lesson ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastWatchedLessonId": {
+          "type": "string",
+          "description": "Last watched video lesson ID or empty string.",
+          "maxLength": 128
+        },
+        "weeklyMinutes": {
+          "type": "array",
+          "description": "Seven daily study minute values for the current week."
+        },
+        "settings": {
+          "type": "object",
+          "description": "User companion and study preference flags."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "background",
+        "targetGoal",
+        "xp",
+        "streakDays",
+        "lastActiveDate",
+        "activeCourseId",
+        "activeLessonId",
+        "lastWatchedLessonId",
+        "weeklyMinutes",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompletedLesson": {
+      "title": "CompletedLesson",
+      "description": "Record of a lesson completed by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "xpEarned": {
+          "type": "number",
+          "description": "XP awarded for completing this lesson."
+        },
+        "watchedVideo": {
+          "type": "boolean",
+          "description": "Whether the full video lecture was watched."
+        },
+        "videoPositionSec": {
+          "type": "number",
+          "description": "Last saved playback position in seconds."
+        },
+        "bestQuizPct": {
+          "type": "number",
+          "description": "Best quiz score percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "lessonId",
+        "courseId",
+        "xpEarned",
+        "watchedVideo",
+        "videoPositionSec",
+        "bestQuizPct",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "In-progress video playback position, watched flag, and reflection note for a lesson.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "positionSec": {
+          "type": "number",
+          "description": "Saved video playback timestamp in seconds."
+        },
+        "watched": {
+          "type": "boolean",
+          "description": "True when the video lecture has been watched to completion."
+        },
+        "reflectionNote": {
+          "type": "string",
+          "description": "Student written reflection note for PDF export.",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "lessonId",
+        "courseId",
+        "positionSec",
+        "watched",
+        "reflectionNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Student quiz or module check score and attempt count.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["lesson", "module", "daily"]
+        },
+        "scorePct": {
+          "type": "number",
+          "description": "Best score percentage from 0 to 100."
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "attempts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "quizId",
+        "lessonId",
+        "courseId",
+        "kind",
+        "scorePct",
+        "passed",
+        "attempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoBookmark": {
+      "title": "VideoBookmark",
+      "description": "Student timestamp bookmark inside a classroom video lesson.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookmarkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestampSec": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "bookmarkId",
+        "lessonId",
+        "timestampSec",
+        "note",
+        "createdAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Student learning progress snapshot covering labs, projects, daily plan, checkpoints, skills, achievements, resume, and portfolio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dailyDateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dailyStepIds": {
+          "type": "array"
+        },
+        "dailyActivityMatched": {
+          "type": "boolean"
+        },
+        "dailyQuizAnswered": {
+          "type": "boolean"
+        },
+        "dailyQuizCorrect": {
+          "type": "boolean"
+        },
+        "completedLabIds": {
+          "type": "array"
+        },
+        "labScores": {
+          "type": "object"
+        },
+        "completedProjectSteps": {
+          "type": "object"
+        },
+        "completedDailyMissions": {
+          "type": "array"
+        },
+        "passedModuleTests": {
+          "type": "array"
+        },
+        "unlockedModulesOverride": {
+          "type": "array"
+        },
+        "answeredCheckpoints": {
+          "type": "object"
+        },
+        "checkedSkillIds": {
+          "type": "array"
+        },
+        "unlockedAchievementIds": {
+          "type": "array"
+        },
+        "mockInterviewCount": {
+          "type": "number"
+        },
+        "portfolioItems": {
+          "type": "array"
+        },
+        "resume": {
+          "type": "object"
+        },
+        "lab": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dailyDateKey",
+        "dailyStepIds",
+        "dailyActivityMatched",
+        "dailyQuizAnswered",
+        "dailyQuizCorrect",
+        "completedLabIds",
+        "labScores",
+        "completedProjectSteps",
+        "completedDailyMissions",
+        "passedModuleTests",
+        "unlockedModulesOverride",
+        "answeredCheckpoints",
+        "checkedSkillIds",
+        "unlockedAchievementIds",
+        "mockInterviewCount",
+        "portfolioItems",
+        "resume",
+        "lab",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Publicly readable course catalog record (admin-writable only).",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "number": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "levelLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "badgeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "unlockXp": {
+          "type": "number"
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["lavender", "sky", "cyan"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "lessonCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "courseId",
+        "number",
+        "title",
+        "levelLabel",
+        "badgeName",
+        "unlockXp",
+        "accent",
+        "description",
+        "lessonCount",
+        "updatedAt"
+      ]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Publicly readable lesson catalog metadata inside a course (admin-writable only).",
+      "type": "object",
+      "properties": {
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order": {
+          "type": "number"
+        },
+        "moduleTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "xp": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "lessonId",
+        "courseId",
+        "order",
+        "moduleTitle",
+        "title",
+        "duration",
+        "xp",
+        "summary",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted server-provisioned admin marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Owner-only private student profile, XP points, daily streak, active lesson cursor, and settings."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson video playback timestamp, watched flag, and reflection note."
+    },
+    "/users/{userId}/completedLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CompletedLesson" },
+      "description": "Completed lesson records owned exclusively by the student."
+    },
+    "/users/{userId}/quizResults/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Lesson, module check, and daily quiz results owned exclusively by the student."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/VideoBookmark" },
+      "description": "Saved video timestamp bookmarks owned exclusively by the student."
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Compact student learning progress record (labs, projects, daily plan, skills, achievements, resume, portfolio)."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Shared course catalog metadata readable by authenticated students, writable by admins only."
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Shared lesson catalog metadata inside a course, readable by authenticated students, writable by admins only."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Server-managed administrator role records; clients cannot write."
+    }
+  }
+}

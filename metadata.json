@@ -1,0 +1,6 @@
+{
+  "name": "CloudVerse AI",
+  "description": "Learn Cloud. Build Skills. Launch Your Future. An interactive dark-mode cloud computing learning platform with Bubblu, visual lessons, virtual cloud lab, and Gemini AI mentoring.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
